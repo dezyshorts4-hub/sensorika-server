@@ -1,0 +1,295 @@
+/* Basic reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --max-width: 1300px;
+    --accent: #2a9df4;
+    --bg: #ffffff;
+    --card-bg: #ffffff;
+    --muted: #6b7280;
+    --shadow: 0 8px 28px rgba(12, 20, 40, 0.06);
+    --cabinet-red: #e11d48;
+    /* qizil rang */
+}
+
+/* Page */
+body {
+    font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+}
+
+.wrapper {
+    max-width: var(--max-width);
+    margin: 18px auto;
+    padding: 0 22px;
+}
+
+/* Header */
+.site-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 20px;
+    padding-top: 8px;
+}
+
+/* left brand */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 210px;
+}
+
+.brand-line {
+    width: 5px;
+    height: 48px;
+    background: var(--accent);
+    border-radius: 4px;
+    margin-left: 6px;
+}
+
+.brand-text {
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-size: 18px;
+    color: #0f172a;
+    padding-left: 6px;
+}
+
+/* Search (center) */
+.search-area {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.search-input {
+    width: 66%;
+    max-width: 700px;
+    min-width: 220px;
+    padding: 12px 16px;
+    border-radius: 6px;
+    /* <= kamroq dumaloq (to'rt burchakka yaqinroq) */
+    border: 1px solid #ffffff;
+    outline: none;
+    font-size: 14px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(12, 20, 40, 0.03);
+
+    height: 46px;
+    /* oqimga mos balandlik */
+}
+
+.search-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 8px 28px rgba(42, 157, 244, 0.08);
+}
+
+/* right links */
+.header-links {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 220px;
+    justify-content: flex-end;
+}
+
+.header-links .link {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.header-links .cabinet {
+    background: var(--cabinet-red);
+    /* qizil rang */
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 10px;
+    /* yumaloq burchak, siz xohlagan darajada */
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 13px;
+    display: inline-block;
+}
+
+/* Main title row */
+.container {
+    background: transparent;
+    margin-top: 8px;
+}
+
+.tepa {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 18px 0;
+    gap: 12px;
+}
+
+.tepa h1 {
+    font-size: 42px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    color: #0f172a;
+    margin: 0;
+}
+
+.btn-full {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+/* Grid */
+.parent {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 22px;
+    padding-bottom: 40px;
+}
+
+/* Card */
+.card {
+    background: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    min-height: 320px;
+    position: relative;
+    overflow: visible;
+}
+
+/* header area (top rectangle) */
+.card-header {
+    height: 120px;
+    background: linear-gradient(180deg, #f1f5f9 0%, #eef6fb 100%);
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+/* circle image placeholder overlapping header */
+.img-circle {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: #ffffff;
+
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 16px;
+    display: flex;
+
+    justify-content: center;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 28px;
+}
+
+/* agar rasm qo'ysangiz: */
+.img-circle img {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* card body below the circle */
+.card-body {
+    padding: 82px 18px 22px;
+    text-align: center;
+}
+
+.card-body h4 {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #111827;
+    letter-spacing: 0.4px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.card-body .desc {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.3;
+    margin-bottom: 12px;
+}
+
+/* stars (simple) */
+.stars {
+    color: #f59e0b;
+    font-weight: 700;
+}
+
+/* Responsive adjustments */
+@media (max-width:1280px) {
+    .parent {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .tepa h1 {
+        font-size: 36px;
+    }
+
+    .wrapper {
+        padding: 0 18px;
+    }
+}
+
+@media (max-width:980px) {
+    .parent {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .search-input {
+        width: 80%;
+    }
+}
+
+@media (max-width:680px) {
+    .parent {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .site-header {
+        flex-wrap: wrap;
+    }
+
+    .search-area {
+        order: 3;
+        width: 100%;
+    }
+
+    .header-links {
+        order: 2;
+    }
+
+    .brand {
+        order: 1;
+    }
+}
+
+@media (max-width:420px) {
+    .parent {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .tepa h1 {
+        font-size: 26px;
+    }
+
+    .search-area input {
+        width: 94%;
+    }
+}
